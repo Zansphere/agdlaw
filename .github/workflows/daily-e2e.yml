@@ -13,7 +13,7 @@ concurrency:
 jobs:
   daily-e2e:
     name: Master E2E & Email Report
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
       run:

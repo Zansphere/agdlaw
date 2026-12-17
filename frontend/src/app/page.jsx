@@ -6,21 +6,6 @@ import Link from "next/link";
 import Image from "next/image";
 import Script from "next/script";
 import { blogPosts } from "@/data/blog-posts";
-import { DM_Sans, Cormorant_Garamond } from "next/font/google";
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-  variable: "--font-dm",
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-cormorant",
-});
 import {
   ArrowRight,
   Phone,
@@ -3847,7 +3832,7 @@ export default function Page() {
   }, []);
 
   return (
-    <div className={`${dmSans.variable} ${cormorant.variable}`}>
+    <div>
       <Script
         id="agd-law-legal-service-schema"
         type="application/ld+json"

@@ -13,7 +13,7 @@ concurrency:
 jobs:
   basic-checks:
     name: Lint & Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: frontend
@@ -47,7 +47,7 @@ jobs:
   e2e-tests:
     name: Run Playwright E2E Tests
     needs: basic-checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
       run:
@@ -96,7 +96,7 @@ jobs:
     name: Open PR dev -> master
     needs: e2e-tests
     if: success()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       pull-requests: write

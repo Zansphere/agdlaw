@@ -1,4 +1,20 @@
 import "./globals.css";
+import { DM_Sans, Cormorant_Garamond } from "next/font/google";
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  display: "swap",
+  variable: "--font-dm",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-cormorant",
+});
 import {
   defaultDescription,
   defaultTitle,
@@ -135,7 +151,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" className={`${dmSans.variable} ${cormorant.variable}`}>
       <body className="min-h-screen bg-[#0b0b0b] text-white antialiased [font-family:'Avenir_Next','Segoe_UI','Helvetica_Neue',sans-serif]">
         <div className="relative isolate min-h-screen overflow-x-clip">
           <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[32rem] bg-[radial-gradient(circle_at_top,rgba(197,223,192,0.25),transparent_58%)]" />
