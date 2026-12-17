@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { AGDLogoImg } from "@/components/AGDLogoImg";
-import { DM_Sans, Cormorant_Garamond } from "next/font/google";
 import {
   ArrowRight,
   ArrowLeft,
@@ -28,21 +27,6 @@ import {
   Building2,
   MapPinned,
 } from "lucide-react";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-  variable: "--font-dm",
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-cormorant",
-});
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
@@ -1343,7 +1327,7 @@ function VWhatsApp() {
 
 export default function VenturesPage() {
   return (
-    <div className={`${dmSans.variable} ${cormorant.variable}`}>
+    <div>
       <VenturesStyles />
       <VFixedBackground />
       <div className="vscroll-layer">
