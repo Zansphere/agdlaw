@@ -1,20 +1,3 @@
-import { DM_Sans, Cormorant_Garamond } from "next/font/google";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-  variable: "--font-dm",
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-cormorant",
-});
-
 /** @type {import('next').Metadata} */
 export const metadata = {
   title: "AGD Law Ventures | Property Due Diligence & Title Scrutiny in Chennai",
@@ -44,9 +27,5 @@ export const metadata = {
 };
 
 export default function VenturesLayout({ children }) {
-  return (
-    <div className={`${dmSans.variable} ${cormorant.variable}`}>
-      {children}
-    </div>
-  );
+  return children;
 }
