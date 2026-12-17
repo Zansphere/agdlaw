@@ -30,7 +30,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 9.12.0
+          version: 10
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -55,6 +55,7 @@ jobs:
         working-directory: .
         run: |
           REPORT_FILE="frontend/test-results/e2e-email-report.html"
+          mkdir -p frontend/test-results
           if [ ! -f "$REPORT_FILE" ]; then
             cat <<EOF > "$REPORT_FILE"
             <html>
@@ -79,7 +80,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Send HTML email report via Resend
-        if: always() && env.RESEND_API_KEY != '' && env.RESEND_FROM_EMAIL != '' && env.RECIPIENTS != ''
+        if: always()
         working-directory: .
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
@@ -88,6 +89,10 @@ jobs:
           JOB_STATUS: ${{ job.status }}
           RUN_NUMBER: ${{ github.run_number }}
         run: |
+          if [ -z "$RESEND_API_KEY" ] || [ -z "$RESEND_FROM_EMAIL" ] || [ -z "$RECIPIENTS" ]; then
+            echo "Email credentials or recipients missing. Skipping email."
+            exit 0
+          fi
           node -e '
             const fs = require("fs");
             const html = fs.readFileSync("frontend/test-results/e2e-email-report.html", "utf8");
