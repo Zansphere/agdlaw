@@ -9,7 +9,6 @@ import { blogPosts } from "@/data/blog-posts";
 import {
   ArrowRight,
   Phone,
-  ArrowLeft,
   Building2,
   MessageCircle,
   MapPin,
@@ -2417,7 +2416,8 @@ const teamMembers = [
   { name: "S. Faiz Hameed Raja", role: "Advocate" },
   { name: "Oviya N", role: "Advocate" },
   { name: "G. Janarajan", role: "Advocate" },
-  { name: "V. Prabhakaran", role: "Intern" },
+  { name: "Prabhakaran V", role: "Advocate" },
+  { name: "G. Selvakumar", role: "Advocate" },
   { name: "S. Mohan Raj", role: "Advocate" },
   { name: "K. Sharmila", role: "Advocate" },
   { name: "E. Duraisamy", role: "Advocate" },
