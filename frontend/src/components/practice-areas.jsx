@@ -6,6 +6,7 @@
  */
 
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { AGDLogoImg } from "@/components/AGDLogoImg";
 import {
   ArrowRight, Phone, Mail, MessageCircle,
@@ -936,19 +937,19 @@ function SiteHeader({ currentSlug }) {
       <header className={`header ${scrolled ? "scrolled" : ""}`}>
         <div className="container">
           <div className="header-inner">
-            <a href="/" className="logo-mark">
+            <Link href="/" className="logo-mark">
               <AGDLogoImg size={72} />
               AGD Law Associates
-            </a>
+            </Link>
             <nav className="nav-links" aria-label="Main navigation">
               {navLinks.map((l) => (
                 <a key={l.href} href={l.href} className="nav-link">{l.label}</a>
               ))}
             </nav>
             <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <a href="/#contact" className="header-cta header-cta-desktop">
+              <Link href="/#contact" className="header-cta header-cta-desktop">
                 Consultation <ArrowRight size={13} />
-              </a>
+              </Link>
               <button
                 type="button"
                 aria-label="Menu"
@@ -972,9 +973,9 @@ function SiteHeader({ currentSlug }) {
                 <span style={{ fontSize: "0.65rem", color: "rgba(197,223,192,0.4)", letterSpacing: "0.1em" }}>0{i + 1}</span>
               </a>
             ))}
-            <a href="/#contact" onClick={() => setMenuOpen(false)} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", marginTop: "28px", padding: "15px", borderRadius: "12px", background: "#c5dfc0", color: "#0b0b0b", fontWeight: 700, fontSize: "0.88rem", letterSpacing: "0.06em", textDecoration: "none", textTransform: "uppercase" }}>
+            <Link href="/#contact" onClick={() => setMenuOpen(false)} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", marginTop: "28px", padding: "15px", borderRadius: "12px", background: "#c5dfc0", color: "#0b0b0b", fontWeight: 700, fontSize: "0.88rem", letterSpacing: "0.06em", textDecoration: "none", textTransform: "uppercase" }}>
               Book Consultation <ArrowRight size={14} />
-            </a>
+            </Link>
           </nav>
         </div>
       )}
@@ -993,9 +994,9 @@ function SiteFooter() {
           </div>
           <p className="footer-copy">© {new Date().getFullYear()} AGD Law Associates. All rights reserved.</p>
           <div className="footer-links-mini">
-            <a href="/" className="footer-link-mini">Home</a>
-            <a href="/#services" className="footer-link-mini">Services</a>
-            <a href="/#contact" className="footer-link-mini">Contact</a>
+            <Link href="/" className="footer-link-mini">Home</Link>
+            <Link href="/#services" className="footer-link-mini">Services</Link>
+            <Link href="/#contact" className="footer-link-mini">Contact</Link>
             <a href="tel:+918939688855" className="footer-link-mini">+91 89396 88855</a>
           </div>
         </div>
@@ -1094,9 +1095,9 @@ function PracticeAreaHero({ area }) {
       <div className="pa-hero-content">
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
+            <Link href="/">Home</Link>
             <span className="breadcrumb-sep">›</span>
-            <a href="/#services">Services</a>
+            <Link href="/#services">Services</Link>
             <span className="breadcrumb-sep">›</span>
             <span style={{ color: "rgba(255,255,255,0.7)" }}>{area.title}</span>
           </nav>
@@ -1112,9 +1113,9 @@ function PracticeAreaHero({ area }) {
               </h1>
               <p className="pa-hero-subtitle fade-up d1">{area.tagline}</p>
               <div className="pa-hero-actions fade-up d2">
-                <a href="/#contact" className="btn-sage">
+                <Link href="/#contact" className="btn-sage">
                   Free Consultation <ArrowRight size={14} />
-                </a>
+                </Link>
                 <a href="tel:+918939688855" className="btn-outline-white">
                   <Phone size={14} /> Call Now
                 </a>
@@ -1169,9 +1170,9 @@ function OverviewSection({ area }) {
               Our team is available during office hours for consultations. Every matter is handled with full confidentiality.
             </div>
             <div className="sidebar-cta">
-              <a href="/#contact" className="sidebar-btn primary">
+              <Link href="/#contact" className="sidebar-btn primary">
                 <Mail size={14} /> Schedule Consultation
-              </a>
+              </Link>
               <a href="tel:+918939688855" className="sidebar-btn secondary">
                 <Phone size={14} /> +91 89396 88855
               </a>
@@ -1318,9 +1319,9 @@ function FAQSection({ area }) {
             <p style={{ fontSize: "0.88rem", lineHeight: "1.8", color: "rgba(255,255,255,0.5)" }}>
               Have more specific questions about your situation? Contact us for a confidential consultation.
             </p>
-            <a href="/#contact" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "#c5dfc0", color: "#0b0b0b", fontSize: "0.82rem", fontWeight: 600, padding: "12px 20px", borderRadius: "100px", width: "fit-content", transition: "background 0.2s" }}>
+            <Link href="/#contact" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "#c5dfc0", color: "#0b0b0b", fontSize: "0.82rem", fontWeight: 600, padding: "12px 20px", borderRadius: "100px", width: "fit-content", transition: "background 0.2s" }}>
               Ask Us Directly <ArrowRight size={13} />
-            </a>
+            </Link>
           </div>
           <div className="faq-list">
             {area.faqs.map((faq, i) => {
@@ -1361,9 +1362,9 @@ function CTABanner({ area }) {
             Ready to move forward<br />on your <em>{area.title.toLowerCase()}</em> matter?
           </h2>
           <div className="cta-banner-actions">
-            <a href="/#contact" className="btn-sage">
+            <Link href="/#contact" className="btn-sage">
               Book a Consultation <ArrowRight size={14} />
-            </a>
+            </Link>
             <a href="tel:+918939688855" className="btn-outline-white">
               <Phone size={14} /> Call Us Now
             </a>
@@ -1443,7 +1444,7 @@ function AllAreasIndex({ onSelect }) {
       <section style={{ background: "#0b0b0b", padding: "120px 0 72px", position: "relative", overflow: "hidden" }}>
         <img src="https://images.unsplash.com/photo-1589578527966-fdac0f44566c?w=1600&h=700&fit=crop" alt="" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.12, pointerEvents: "none" }} />
         <div className="container" style={{ position: "relative", zIndex: 2 }}>
-          <nav className="breadcrumb"><a href="/">Home</a><span className="breadcrumb-sep">›</span><span style={{ color: "rgba(255,255,255,0.7)" }}>Services</span></nav>
+          <nav className="breadcrumb"><Link href="/">Home</Link><span className="breadcrumb-sep">›</span><span style={{ color: "rgba(255,255,255,0.7)" }}>Services</span></nav>
           <div style={{ maxWidth: "680px" }}>
             <span className="section-label" style={{ color: "#c5dfc0", background: "rgba(197,223,192,0.08)", borderColor: "rgba(197,223,192,0.2)", marginBottom: "24px", display: "inline-flex" }}>Practice Areas</span>
             <h1 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "clamp(3rem, 5vw, 5.5rem)", color: "#fff", lineHeight: "1.0", letterSpacing: "-0.02em", marginBottom: "20px" }}>
@@ -1516,11 +1517,11 @@ function AllAreasIndex({ onSelect }) {
               Not sure which area applies to your matter?
             </h2>
             <p style={{ fontSize: "0.9rem", color: "rgba(255,255,255,0.45)", lineHeight: "1.7" }}>
-              Tell us about your situation and we'll point you in the right direction — free of charge.
+              Tell us about your situation and we&apos;ll point you in the right direction — free of charge.
             </p>
           </div>
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", flexShrink: 0 }}>
-            <a href="/#contact" className="btn-sage">Book a Consultation <ArrowRight size={14} /></a>
+            <Link href="/#contact" className="btn-sage">Book a Consultation <ArrowRight size={14} /></Link>
             <a href="tel:+918939688855" className="btn-outline-white"><Phone size={14} /> Call Now</a>
           </div>
         </div>
