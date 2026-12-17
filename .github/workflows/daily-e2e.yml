@@ -1,0 +1,116 @@
+name: Daily E2E Automation (master)
+
+on:
+  schedule:
+    # 09:00 AM IST (UTC+5:30) every day
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: daily-e2e-master
+  cancel-in-progress: false
+
+jobs:
+  daily-e2e:
+    name: Master E2E & Email Report
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      CI: "true"
+      PLAYWRIGHT_HTML_EMAIL_REPORT: test-results/e2e-email-report.html
+    steps:
+      - name: Checkout master branch
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run Playwright E2E tests
+        id: e2e
+        run: pnpm test:e2e
+
+      - name: Prepare email report body
+        if: always()
+        id: email-prep
+        working-directory: .
+        run: |
+          REPORT_FILE="frontend/test-results/e2e-email-report.html"
+          if [ ! -f "$REPORT_FILE" ]; then
+            cat <<EOF > "$REPORT_FILE"
+            <html>
+              <body style="font-family: Arial, sans-serif;">
+                <h2>AGD Law E2E Test Report</h2>
+                <p>The Playwright run completed with status: <strong>${{ job.status }}</strong></p>
+                <p>No HTML email report was generated. Please check the GitHub Actions run logs.</p>
+                <p>Run URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}</p>
+              </body>
+            </html>
+          EOF
+          fi
+
+      - name: Upload Playwright reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: master-daily-e2e-reports-${{ github.run_number }}
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+          if-no-files-found: ignore
+
+      - name: Send HTML email report via Resend
+        if: always() && env.RESEND_API_KEY != '' && env.RESEND_FROM_EMAIL != '' && env.RECIPIENTS != ''
+        working-directory: .
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM_EMAIL: ${{ secrets.RESEND_FROM_EMAIL }}
+          RECIPIENTS: ${{ secrets.E2E_REPORT_RECIPIENTS || secrets.CONTACT_TO_EMAIL }}
+          JOB_STATUS: ${{ job.status }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("frontend/test-results/e2e-email-report.html", "utf8");
+            const to = process.env.RECIPIENTS.split(",").map((s) => s.trim()).filter(Boolean);
+            (async () => {
+              const res = await fetch("https://api.resend.com/emails", {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  from: process.env.RESEND_FROM_EMAIL,
+                  to,
+                  subject: `[${process.env.JOB_STATUS}] AGD Law Daily E2E Report (#${process.env.RUN_NUMBER})`,
+                  html,
+                }),
+              });
+              if (!res.ok) {
+                console.error("Resend API error:", res.status, await res.text());
+                process.exit(1);
+              }
+              console.log("Email report sent via Resend:", await res.json());
+            })();
+          '
+
