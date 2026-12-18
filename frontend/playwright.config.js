@@ -61,7 +61,7 @@ module.exports = defineConfig({
     },
   ],
   webServer: {
-    command: `pnpm exec next dev --hostname ${HOST} --port ${PORT}`,
+    command: `pnpm exec next dev --webpack --hostname ${HOST} --port ${PORT}`,
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
