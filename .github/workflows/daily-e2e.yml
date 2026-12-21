@@ -1,9 +1,7 @@
 name: Daily E2E Automation (master)
 
 on:
-  schedule:
-    # 09:00 AM IST (UTC+5:30) every day
-    - cron: "30 3 * * *"
+  # Triggered daily at exact 09:00 AM IST via workflow_dispatch API (avoids GitHub's ~6h schedule queue delay)
   workflow_dispatch:
 
 concurrency:
